@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides"
+  xsi:type="MailApp">
+  <Id>b2bdeafe-3b77-4e17-a390-59ca3f92bd2f</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Legal Tracks</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Legal Tracks Phone Signature"/>
+  <Description DefaultValue="Inserts the approved Legal Tracks signature in Outlook on iOS and Android when a message, reply or forward is composed. Does nothing in other clients."/>
+  <IconUrl DefaultValue="https://legaltracks.sa/email/legaltracks-logo-square-plate.png"/>
+  <HighResolutionIconUrl DefaultValue="https://legaltracks.sa/email/legaltracks-logo-square-plate.png"/>
+  <SupportUrl DefaultValue="https://legaltracks.sa"/>
+  <AppDomains>
+    <AppDomain>https://legaltracks.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+  <!-- Legacy block required by the schema; clients that support VersionOverrides ignore it. -->
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://legaltracks.github.io/phone/commands.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>true</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.5">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <!-- Phone only (MobileFormFactor), as in Microsoft's mobile event-based sample. No DesktopFormFactor:
+               on laptops the separate laptop add-in does the work. The handler also checks for iOS/Android. -->
+          <Runtimes>
+            <Runtime resid="WebViewRuntime.Url">
+            </Runtime>
+          </Runtimes>
+          <MobileFormFactor>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler"/>
+              </LaunchEvents>
+              <SourceLocation resid="WebViewRuntime.Url"/>
+            </ExtensionPoint>
+          </MobileFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Urls>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://legaltracks.github.io/phone/commands.html"/>
+        </bt:Urls>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
